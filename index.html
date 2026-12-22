@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<title>دفتر المخزن</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="brand">
+    <img src="icon-192.png" alt="" class="brand-logo">
+    <div>
+      <h1>دفتر المخزن</h1>
+      <p id="shopLine">حساب البضاعة والربح</p>
+    </div>
+  </div>
+  <a class="wa-btn" id="waTop" href="#" aria-label="تواصل واتساب">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2Zm0 18.02h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06s.88 2.39 1 2.56c.12.17 1.73 2.65 4.2 3.71.59.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+  </a>
+</header>
+
+<main>
+  <!-- الرئيسية -->
+  <section id="tab-home" class="tab active">
+    <div class="hero">
+      <div class="hero-main">
+        <span class="hero-label">قيمة المخزون (بتمن الشراء)</span>
+        <strong id="stockValue">0 ج.م</strong>
+      </div>
+      <div class="hero-sub">
+        <div><span>الربح المحقق</span><b id="realProfit">0 ج.م</b></div>
+        <div><span>مبيعات النهاردة</span><b id="todaySales">0 ج.م</b></div>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick" data-goto="items"><span class="qi">📦</span><b id="itemsCount">0</b><span>صنف</span></button>
+      <button class="quick" data-goto="low"><span class="qi">⚠️</span><b id="lowCount">0</b><span>قرّب يخلص</span></button>
+      <button class="quick" data-goto="moves"><span class="qi">🧾</span><b id="movesCount">0</b><span>حركة</span></button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>محتاج تشتري إيه؟</h2>
+        <span class="muted" id="lowHint"></span>
+      </div>
+      <ul id="lowList" class="list"></ul>
+    </div>
+
+    <div class="card">
+      <h2>آخر الحركات</h2>
+      <ul id="recentMoves" class="list"></ul>
+    </div>
+
+    <div class="card contact-card">
+      <div>
+        <b>عايز نسخة باسم شركتك؟</b>
+        <p class="muted">تواصل مع حسن محمود — 01004449616</p>
+      </div>
+      <a class="btn wa" id="waBottom" href="#">واتساب</a>
+    </div>
+  </section>
+
+  <!-- الأصناف -->
+  <section id="tab-items" class="tab">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="دوّر على صنف…" autocomplete="off">
+      <button class="btn primary" id="addBtn">+ صنف</button>
+    </div>
+    <ul id="itemsList" class="list items"></ul>
+    <div id="itemsEmpty" class="empty hidden">
+      <p>لسه مفيش أصناف.</p>
+      <p class="muted">اضغط «+ صنف» واكتب الاسم وسعر الشراء والبيع والكمية.</p>
+    </div>
+  </section>
+
+  <!-- الحركة -->
+  <section id="tab-moves" class="tab">
+    <div class="toolbar">
+      <div class="seg" id="moveFilter">
+        <button class="seg-btn active" data-filter="all">الكل</button>
+        <button class="seg-btn" data-filter="sell">بيع</button>
+        <button class="seg-btn" data-filter="buy">شراء</button>
+      </div>
+      <button class="btn ghost" id="backupBtn">نسخة احتياطية</button>
+    </div>
+    <ul id="movesList" class="list moves"></ul>
+    <div id="movesEmpty" class="empty hidden"><p>مفيش حركات لسه.</p></div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="tab-btn active" data-tab="home"><span>🏠</span>الرئيسية</button>
+  <button class="tab-btn" data-tab="items"><span>📦</span>الأصناف</button>
+  <button class="tab-btn" data-tab="moves"><span>🧾</span>الحركة</button>
+</nav>
+
+<!-- شيتات -->
+<div class="sheet-wrap hidden" id="sheetWrap">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
