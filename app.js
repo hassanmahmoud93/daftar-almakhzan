@@ -87,6 +87,8 @@
     document.getElementById('stockValue').textContent = money(s.stockValue);
     document.getElementById('realProfit').textContent = money(s.realProfit);
     document.getElementById('todaySales').textContent = money(s.todaySales);
+    var exp = document.getElementById('expProfit');
+    if (exp) exp.textContent = 'لو بعت الباقي كله: +' + money(s.expected);
     document.getElementById('itemsCount').textContent = state.items.length;
     document.getElementById('lowCount').textContent = s.low.length;
     document.getElementById('movesCount').textContent = state.moves.length;
@@ -149,7 +151,7 @@
         '</li>'
       );
       li.querySelector('.btn.sell').addEventListener('click', function () { quickSell(it.id); });
-      li.querySelector('.btn.buy').addEventListener('click', function () { buySheet(it.id); });
+      li.querySelector('.btn.buy').addEventListener('click', function () { quickBuy(it.id); });
       li.querySelector('.kebab').addEventListener('click', function () { itemSheet(it.id); });
       list.appendChild(li);
     });
@@ -194,6 +196,18 @@
     });
     save(); render();
     toast('اتسجل بيع «' + it.name + '» — فاضل ' + it.qty);
+  }
+
+  function quickBuy(id) {
+    var it = itemById(id);
+    if (!it) return;
+    it.qty += 1;
+    state.moves.unshift({
+      id: uid(), ts: Date.now(), type: 'buy', itemId: it.id, name: it.name,
+      qty: 1, price: it.buy, cost: it.buy
+    });
+    save(); render();
+    toast('اتسجل شراء «' + it.name + '» — بقى ' + it.qty);
   }
 
   function applyMove(it, type, qty, price, updatePrice) {
@@ -248,6 +262,11 @@
         '<div class="field"><label>تنبيه عند (أقل من)</label><input id="f-min" inputmode="numeric" value="' + (d.min === '' ? '' : d.min) + '" placeholder="3"></div>' +
       '</div>' +
       '<p class="hint">الكمية اللي هتدخلها هي الكمية الحالية في المحل.</p>' +
+      (isNew ? '' :
+        '<div class="sheet-actions" style="margin-bottom:10px">' +
+          '<button class="btn sell" id="f-sellqty">بيع كمية</button>' +
+          '<button class="btn buy" id="f-buyqty">شراء كمية</button>' +
+        '</div>') +
       '<div class="sheet-actions">' +
         '<button class="btn primary" id="f-save">' + (isNew ? 'أضف الصنف' : 'احفظ') + '</button>' +
         (isNew ? '' : '<button class="btn danger" id="f-del">حذف</button>') +
@@ -274,6 +293,10 @@
       }
       save(); render(); closeSheet();
     });
+    var sq = sheet.querySelector('#f-sellqty');
+    if (sq) sq.addEventListener('click', function () { closeSheet(); sellSheet(it.id); });
+    var bq = sheet.querySelector('#f-buyqty');
+    if (bq) bq.addEventListener('click', function () { closeSheet(); buySheet(it.id); });
     var del = sheet.querySelector('#f-del');
     if (del) del.addEventListener('click', function () {
       if (!confirm('تحذف «' + it.name + '»؟ الحركات القديمة هتفضل في السجل.')) return;
