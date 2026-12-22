@@ -1,4 +1,4 @@
-const CACHE = 'daftar-makhzan-v1';
+const CACHE = 'daftar-makhzan-v2';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
